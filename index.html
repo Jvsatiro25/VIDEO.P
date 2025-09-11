@@ -601,16 +601,16 @@ async function carregarDiagnosticos() {
 
         // Arquivos
         const celulaArquivo = novaLinha.insertCell(9);
-        if (dados.arquivosURLs) {
+        if (dados.arquivosURLs && dados.arquivosURLs.length > 0) {
             const arquivos = Array.isArray(dados.arquivosURLs) ? dados.arquivosURLs : [dados.arquivosURLs];
             const botaoVer = document.createElement("button");
             botaoVer.textContent = "Ver Arquivos";
             botaoVer.className = "btn-base btn-ver-arquivos";
             botaoVer.addEventListener("click", () => abrirCarrossel(arquivos));
             celulaArquivo.appendChild(botaoVer);
-        } else {
-            celulaArquivo.textContent = "Sem arquivo";
         }
+        // caso contrário, deixa vazio mesmo
+
 
         // Situação
         const celulaSituacao = novaLinha.insertCell(10);
